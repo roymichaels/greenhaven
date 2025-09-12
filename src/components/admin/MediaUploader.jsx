@@ -1,7 +1,8 @@
-import React, { useState, useRef } from 'react';
+import { useState, useRef } from 'react';
+import PropTypes from 'prop-types';
 import { Button } from '@/components/ui/button';
 import { Upload, X, Play, Image as ImageIcon, Loader2 } from 'lucide-react';
-import { uploadFile } from '@/api/files';
+import { uploadFile } from '@/api/uploads';
 
 
 const MAX_MEDIA_FILES = 4;
@@ -11,7 +12,7 @@ const SUPPORTED_FORMATS = {
   videos: ['video/mp4', 'video/webm', 'video/mov', 'video/avi']
 };
 
-export default function MediaUploader({ mediaFiles = [], onMediaChange, productName }) {
+export default function MediaUploader({ mediaFiles = [], onMediaChange }) {
   const [uploading, setUploading] = useState({});
   const [dragOver, setDragOver] = useState(false);
   const fileInputRef = useRef(null);
@@ -50,12 +51,13 @@ export default function MediaUploader({ mediaFiles = [], onMediaChange, productN
       setUploading(prev => ({ ...prev, [tempId]: true }));
 
       try {
-        const result = await uploadFile({ file });
+        const result = await uploadFile(file);
 
-        if (result.file_url) {
+        
+        if (result.url) {
           const mediaItem = {
             id: Date.now() + Math.random(),
-            url: result.file_url,
+            url: result.url,
             type: file.type.startsWith('video') ? 'video' : 'image',
             fileName: file.name,
             fileSize: file.size,
@@ -274,3 +276,8 @@ export default function MediaUploader({ mediaFiles = [], onMediaChange, productN
     </div>
   );
 }
+
+MediaUploader.propTypes = {
+  mediaFiles: PropTypes.array,
+  onMediaChange: PropTypes.func.isRequired,
+};

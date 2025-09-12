@@ -1,12 +1,13 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { X, Plus, Minus, Zap, DollarSign, Edit2, Save, Upload, Image as ImageIcon } from "lucide-react";
+import { X, Plus, Minus, Zap, Edit2, Save, Upload } from "lucide-react";
+/* eslint-disable react/prop-types */
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { uploadFile } from "@/api/files";
+import { uploadFile } from "@/api/uploads";
 
 const PRODUCT_TYPES = ["Indica", "Sativa", "Hybrid", "Rosin", "Crystalline", "Terps", "Infused", "Hash", "Vape"];
 
@@ -141,9 +142,10 @@ export default function ProductModal({
 
     setIsUploading(true);
     try {
-        const { file_url } = await uploadFile({ file }); // Assuming uploadFile returns { file_url }
+        const { url } = await uploadFile(file);
+
         const mediaType = file.type.startsWith('video/') ? 'video' : 'image';
-        handleMediaUrlChange(file_url, mediaType);
+        handleMediaUrlChange(url, mediaType);
     } catch (error) {
         console.error("Upload failed", error);
     }
