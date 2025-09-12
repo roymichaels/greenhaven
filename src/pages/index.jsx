@@ -2,7 +2,7 @@ import Layout from "./Layout.jsx";
 
 import Menu from "./Menu";
 
-import { BrowserRouter as Router, Route, Routes, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Route, Routes, useLocation, Navigate } from 'react-router-dom';
 
 const PAGES = {
     
@@ -30,13 +30,10 @@ function PagesContent() {
     
     return (
         <Layout currentPageName={currentPage}>
-            <Routes>            
-                
-                    <Route path="/" element={<Menu />} />
-                
-                
+            <Routes>
+                <Route path="/" element={<Menu />} />
                 <Route path="/Menu" element={<Menu />} />
-                
+                <Route path="*" element={<NotFound />} />
             </Routes>
         </Layout>
     );
@@ -48,4 +45,9 @@ export default function Pages() {
             <PagesContent />
         </Router>
     );
+}
+
+function NotFound() {
+    // Optionally render debugging information before redirecting
+    return <Navigate to="/" replace />;
 }
