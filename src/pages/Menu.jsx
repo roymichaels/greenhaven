@@ -80,7 +80,7 @@ export default function Menu() {
       // If a category has no subcategories, clear the active subcategory
       setActiveSubcategory(null);
     }
-  }, [activeCategory, menuData]);
+  }, [activeCategory]);
   
   useEffect(() => {
     const savedChanges = localStorage.getItem('cannabis-menu-pending-changes');
