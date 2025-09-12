@@ -58,6 +58,14 @@ export default function AdminLoginModal({ isOpen, onClose, onLoginSuccess }) {
               <p className="text-xs text-amber-500/80 mt-2">Note: This is not a secure login method and is for demonstration purposes only.</p>
             </div>
             <form onSubmit={handleLogin} className="space-y-4">
+              <input
+                type="text"
+                name="username"
+                autoComplete="username"
+                className="hidden"
+                tabIndex="-1"
+                aria-hidden="true"
+              />
               <Input
                 type="password"
                 placeholder="Password"
