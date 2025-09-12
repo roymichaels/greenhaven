@@ -1,24 +1,37 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
+import PropTypes from 'prop-types';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { X, Lock } from 'lucide-react';
 
-// This is NOT secure. In a real app, this would be a backend call.
-const ADMIN_PASSWORD = "greenhaven420";
-
 export default function AdminLoginModal({ isOpen, onClose, onLoginSuccess }) {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
 
-  const handleLogin = (e) => {
+  const handleLogin = async (e) => {
     e.preventDefault();
-    if (password === ADMIN_PASSWORD) {
-      setError('');
-      onLoginSuccess();
-      onClose();
-    } else {
-      setError('Incorrect password. Access denied.');
+    setLoading(true);
+    try {
+      const res = await fetch('/api/admin/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password }),
+      });
+
+      if (res.ok) {
+        setError('');
+        onLoginSuccess();
+        onClose();
+      } else {
+        const data = await res.json().catch(() => ({}));
+        setError(data.message || 'Incorrect password. Access denied.');
+      }
+    } catch {
+      setError('Unable to connect to authentication service.');
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -53,8 +66,12 @@ export default function AdminLoginModal({ isOpen, onClose, onLoginSuccess }) {
                 className="bg-zinc-800 border-zinc-700 text-white h-12 text-center text-lg tracking-widest"
               />
               {error && <p className="text-red-500 text-sm text-center">{error}</p>}
-              <Button type="submit" className="w-full bg-[var(--primary-accent)] text-black py-3 text-base font-bold shadow-lg box-glow hover:scale-105 transition-transform">
-                Unlock
+              <Button
+                type="submit"
+                disabled={loading}
+                className="w-full bg-[var(--primary-accent)] text-black py-3 text-base font-bold shadow-lg box-glow hover:scale-105 transition-transform disabled:opacity-50"
+              >
+                {loading ? 'Unlocking...' : 'Unlock'}
               </Button>
             </form>
           </motion.div>
@@ -63,3 +80,9 @@ export default function AdminLoginModal({ isOpen, onClose, onLoginSuccess }) {
     </AnimatePresence>
   );
 }
+
+AdminLoginModal.propTypes = {
+  isOpen: PropTypes.bool.isRequired,
+  onClose: PropTypes.func.isRequired,
+  onLoginSuccess: PropTypes.func.isRequired,
+};
