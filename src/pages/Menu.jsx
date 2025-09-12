@@ -11,7 +11,7 @@ import ProductModal from "../components/menu/ProductModal";
 import LanguageSwitcher from "../components/menu/LanguageSwitcher";
 import AdminLoginModal from "../components/admin/AdminLoginModal";
 import AdminPanel from "../components/admin/AdminPanel";
-import menuConfig from "../components/data/menu.js";
+import menuConfig from "../components/data/menu.jsx";
 import AddedToCartToast from "../components/menu/AddedToCartToast";
 import ActionToast from "../components/shared/ActionToast";
 import { useDragToScroll } from '../components/hooks/useDragToScroll';
