@@ -6,7 +6,7 @@ import { X, Plus, Minus, Zap, DollarSign, Edit2, Save, Upload, Image as ImageIco
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { UploadFile } from "@/api/integrations";
+import { UploadFile } from "@/api/upload";
 
 const PRODUCT_TYPES = ["Indica", "Sativa", "Hybrid", "Rosin", "Crystalline", "Terps", "Infused", "Hash", "Vape"];
 

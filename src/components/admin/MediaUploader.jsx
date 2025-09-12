@@ -1,7 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { Button } from '@/components/ui/button';
 import { Upload, X, Play, Image as ImageIcon, Loader2 } from 'lucide-react';
-import { UploadFile } from '@/api/integrations';
+import { UploadFile } from '@/api/upload';
 
 const MAX_MEDIA_FILES = 4;
 const MAX_FILE_SIZE = 100 * 1024 * 1024; // 100MB
