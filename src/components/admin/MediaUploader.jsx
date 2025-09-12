@@ -1,7 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { Button } from '@/components/ui/button';
 import { Upload, X, Play, Image as ImageIcon, Loader2 } from 'lucide-react';
-import { UploadFile } from '@/api/integrations';
+import { uploadFile } from '@/api/uploads';
 
 const MAX_MEDIA_FILES = 4;
 const MAX_FILE_SIZE = 100 * 1024 * 1024; // 100MB
@@ -49,12 +49,12 @@ export default function MediaUploader({ mediaFiles = [], onMediaChange, productN
       setUploading(prev => ({ ...prev, [tempId]: true }));
 
       try {
-        const result = await UploadFile({ file });
+        const result = await uploadFile(file);
 
-        if (result.file_url) {
+        if (result.url) {
           const mediaItem = {
             id: Date.now() + Math.random(),
-            url: result.file_url,
+            url: result.url,
             type: file.type.startsWith('video') ? 'video' : 'image',
             fileName: file.name,
             fileSize: file.size,
