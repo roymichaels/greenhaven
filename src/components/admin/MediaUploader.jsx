@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Upload, X, Play, Image as ImageIcon, Loader2 } from 'lucide-react';
 import { uploadFile } from '@/api/uploads';
 
+
 const MAX_MEDIA_FILES = 4;
 const MAX_FILE_SIZE = 100 * 1024 * 1024; // 100MB
 const SUPPORTED_FORMATS = {
@@ -52,6 +53,7 @@ export default function MediaUploader({ mediaFiles = [], onMediaChange }) {
       try {
         const result = await uploadFile(file);
 
+        
         if (result.url) {
           const mediaItem = {
             id: Date.now() + Math.random(),

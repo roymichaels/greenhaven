@@ -143,6 +143,7 @@ export default function ProductModal({
     setIsUploading(true);
     try {
         const { url } = await uploadFile(file);
+
         const mediaType = file.type.startsWith('video/') ? 'video' : 'image';
         handleMediaUrlChange(url, mediaType);
     } catch (error) {
