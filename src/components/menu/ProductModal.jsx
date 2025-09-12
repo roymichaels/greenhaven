@@ -6,7 +6,7 @@ import { X, Plus, Minus, Zap, DollarSign, Edit2, Save, Upload, Image as ImageIco
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { UploadFile } from "@/api/integrations";
+import { uploadFile } from "@/api/files";
 
 const PRODUCT_TYPES = ["Indica", "Sativa", "Hybrid", "Rosin", "Crystalline", "Terps", "Infused", "Hash", "Vape"];
 
@@ -141,7 +141,7 @@ export default function ProductModal({
 
     setIsUploading(true);
     try {
-        const { file_url } = await UploadFile({ file }); // Assuming UploadFile returns { file_url }
+        const { file_url } = await uploadFile({ file }); // Assuming uploadFile returns { file_url }
         const mediaType = file.type.startsWith('video/') ? 'video' : 'image';
         handleMediaUrlChange(file_url, mediaType);
     } catch (error) {
