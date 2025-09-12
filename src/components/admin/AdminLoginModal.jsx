@@ -50,6 +50,7 @@ export default function AdminLoginModal({ isOpen, onClose, onLoginSuccess }) {
                 placeholder="Password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
+                autoComplete="current-password"
                 className="bg-zinc-800 border-zinc-700 text-white h-12 text-center text-lg tracking-widest"
               />
               {error && <p className="text-red-500 text-sm text-center">{error}</p>}
