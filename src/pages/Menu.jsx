@@ -31,16 +31,43 @@ const calculateTierPrice = (weight, tierInfo) => {
     }
   }
 
-  const basePricePerUnit = tierInfo.tiers[1] || 0; 
+  const basePricePerUnit = tierInfo.tiers[1] || 0;
   totalPrice += remainingWeight * basePricePerUnit;
 
   return totalPrice;
+};
+
+const hexToHsl = (hex) => {
+  const r = parseInt(hex.slice(1, 3), 16) / 255;
+  const g = parseInt(hex.slice(3, 5), 16) / 255;
+  const b = parseInt(hex.slice(5, 7), 16) / 255;
+  const max = Math.max(r, g, b);
+  const min = Math.min(r, g, b);
+  let h = 0, s = 0, l = (max + min) / 2;
+
+  if (max !== min) {
+    const d = max - min;
+    s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+    switch (max) {
+      case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+      case g: h = (b - r) / d + 2; break;
+      case b: h = (r - g) / d + 4; break;
+    }
+    h /= 6;
+  }
+
+  h = Math.round(h * 360);
+  s = Math.round(s * 100);
+  l = Math.round(l * 100);
+
+  return `${h} ${s}% ${l}%`;
 };
 
 export default function Menu() {
   const [menuData, setMenuData] = useState(menuConfig.menuData);
   const [priceTiers, setPriceTiers] = useState(menuConfig.priceTiers);
   const [translations, setTranslations] = useState(menuConfig.translations);
+  const [settings, setSettings] = useState(menuConfig.settings);
 
   const [activeCategory, setActiveCategory] = useState(Object.keys(menuData)[0]);
   const [activeSubcategory, setActiveSubcategory] = useState(
@@ -98,6 +125,9 @@ export default function Menu() {
       if (changes.translations) {
         setTranslations(changes.translations);
       }
+      if (changes.settings) {
+        setSettings(changes.settings);
+      }
     }
   }, []);
 
@@ -117,6 +147,20 @@ export default function Menu() {
     setHasPendingChanges(false);
     localStorage.removeItem('cannabis-menu-pending-changes');
   };
+
+  useEffect(() => {
+    if (settings?.primaryColor) {
+      document.documentElement.style.setProperty('--primary', hexToHsl(settings.primaryColor));
+      document.documentElement.style.setProperty('--primary-accent', settings.primaryColor);
+    }
+    if (settings?.accentColor) {
+      document.documentElement.style.setProperty('--accent', hexToHsl(settings.accentColor));
+      document.documentElement.style.setProperty('--secondary-accent-2', settings.accentColor);
+    }
+    if (settings?.appName) {
+      document.title = settings.appName;
+    }
+  }, [settings]);
 
   const handleLogoClick = () => {
     const newCount = adminClickCount + 1;
@@ -451,7 +495,7 @@ export default function Menu() {
                  </div>
                 <div className={`${isRTL ? 'text-right' : 'text-left'} hidden sm:block`}>
                   <h1 className="text-2xl sm:text-4xl md:text-5xl font-black tracking-tight text-gradient">
-                    {t.title}
+                    {settings.appName}
                   </h1>
                   <p className="text-sm text-[var(--text-muted)] tracking-wider font-medium">{t.subtitle}</p>
                 </div>
@@ -626,10 +670,12 @@ export default function Menu() {
             onClose={() => setShowAdminPanel(false)}
             menuData={menuData} 
             setMenuData={setMenuData} 
-            priceTiers={priceTiers} 
+            priceTiers={priceTiers}
             setPriceTiers={setPriceTiers}
             translations={translations}
             setTranslations={setTranslations}
+            settings={settings}
+            setSettings={setSettings}
             pendingChanges={pendingChanges}
             onClearChanges={clearPendingChanges}
             onSavePendingChanges={savePendingChanges}

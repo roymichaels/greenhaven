@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
-import { Save, X, Plus, Trash2, Upload, ChevronRight, ChevronDown, Edit3, Settings, Package, Languages } from 'lucide-react';
+import { Save, X, Plus, Trash2, Upload, ChevronRight, ChevronDown, Edit3, Settings, Package, Languages, Palette } from 'lucide-react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import MediaUploader from './MediaUploader';
@@ -14,8 +14,10 @@ export default function EditMode({
   setPriceTiers, 
   translations,
   setTranslations,
-  onFinish, 
-  onCancel 
+  settings,
+  setSettings,
+  onFinish,
+  onCancel
 }) {
   const [activeTab, setActiveTab] = useState('products');
   const [expandedCategories, setExpandedCategories] = useState({});
@@ -284,7 +286,7 @@ export default function EditMode({
     <div className="flex flex-col h-full bg-zinc-900 text-white">
       {/* Header with Tabs */}
       <div className="sticky top-0 bg-zinc-900/95 backdrop-blur-lg border-b border-zinc-700 px-3 sm:px-6 pt-4 pb-4 z-20">
-        <div className="grid grid-cols-3 bg-zinc-800 p-1 rounded-xl gap-1 w-full">
+        <div className="grid grid-cols-4 bg-zinc-800 p-1 rounded-xl gap-1 w-full">
           <button
             onClick={() => setActiveTab('products')}
             className={`py-3 px-2 sm:px-4 rounded-lg font-semibold text-xs sm:text-sm transition-all flex items-center justify-center gap-1 sm:gap-2 ${
@@ -319,6 +321,18 @@ export default function EditMode({
             <Languages className="w-3 h-3 sm:w-4 sm:h-4" />
             <span className="hidden sm:inline">Translations</span>
             <span className="sm:hidden">Lang</span>
+          </button>
+          <button
+            onClick={() => setActiveTab('settings')}
+            className={`py-3 px-2 sm:px-4 rounded-lg font-semibold text-xs sm:text-sm transition-all flex items-center justify-center gap-1 sm:gap-2 ${
+              activeTab === 'settings'
+                ? 'bg-zinc-700 text-white shadow-lg'
+                : 'text-zinc-400 hover:text-zinc-300'
+            }`}
+          >
+            <Palette className="w-3 h-3 sm:w-4 sm:h-4" />
+            <span className="hidden sm:inline">Settings</span>
+            <span className="sm:hidden">Settings</span>
           </button>
         </div>
       </div>
@@ -772,6 +786,46 @@ export default function EditMode({
                 </CardContent>
               </Card>
             ))}
+          </div>
+        )}
+        {activeTab === 'settings' && (
+          <div className="p-4 sm:p-6 space-y-8">
+            <div>
+              <h3 className="text-xl sm:text-2xl font-bold text-white">Store Settings</h3>
+              <p className="text-zinc-400 text-sm mt-1">Update app name and theme colors</p>
+            </div>
+            <Card className="border-zinc-700 bg-zinc-800/60 rounded-xl shadow-lg">
+              <CardContent className="p-4 sm:p-6 space-y-6">
+                <div>
+                  <label className="text-xs sm:text-sm font-bold text-zinc-300 mb-2 block">App Name</label>
+                  <Input
+                    value={settings.appName}
+                    onChange={(e) => setSettings({ ...settings, appName: e.target.value })}
+                    className="bg-zinc-800 border-zinc-600 h-10 sm:h-12"
+                  />
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+                  <div>
+                    <label className="text-xs sm:text-sm font-bold text-zinc-300 mb-2 block">Primary Color</label>
+                    <input
+                      type="color"
+                      value={settings.primaryColor}
+                      onChange={(e) => setSettings({ ...settings, primaryColor: e.target.value })}
+                      className="w-full h-10 sm:h-12 bg-zinc-800 border border-zinc-600 rounded-md p-1"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-xs sm:text-sm font-bold text-zinc-300 mb-2 block">Accent Color</label>
+                    <input
+                      type="color"
+                      value={settings.accentColor}
+                      onChange={(e) => setSettings({ ...settings, accentColor: e.target.value })}
+                      className="w-full h-10 sm:h-12 bg-zinc-800 border border-zinc-600 rounded-md p-1"
+                    />
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
           </div>
         )}
       </div>

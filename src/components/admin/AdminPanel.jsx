@@ -7,17 +7,19 @@ import { Badge } from '@/components/ui/badge';
 import CodeOutput from './CodeOutput';
 import EditMode from './EditMode';
 
-export default function AdminPanel({ 
-  isOpen, 
-  onClose, 
-  menuData, 
-  setMenuData, 
-  priceTiers, 
-  setPriceTiers, 
+export default function AdminPanel({
+  isOpen,
+  onClose,
+  menuData,
+  setMenuData,
+  priceTiers,
+  setPriceTiers,
   translations,
   setTranslations,
-  pendingChanges, 
-  onClearChanges, 
+  settings,
+  setSettings,
+  pendingChanges,
+  onClearChanges,
   onSavePendingChanges,
   onShowToast
 }) {
@@ -25,11 +27,13 @@ export default function AdminPanel({
   const [editedMenuData, setEditedMenuData] = useState(null);
   const [editedPriceTiers, setEditedPriceTiers] = useState(null);
   const [editedTranslations, setEditedTranslations] = useState(null);
+  const [editedSettings, setEditedSettings] = useState(null);
 
   const enterEditMode = () => {
     setEditedMenuData(JSON.parse(JSON.stringify(menuData)));
     setEditedPriceTiers(JSON.parse(JSON.stringify(priceTiers)));
     setEditedTranslations(JSON.parse(JSON.stringify(translations)));
+    setEditedSettings(JSON.parse(JSON.stringify(settings)));
     setIsEditMode(true);
   };
 
@@ -37,10 +41,12 @@ export default function AdminPanel({
     setMenuData(editedMenuData);
     setPriceTiers(editedPriceTiers);
     setTranslations(editedTranslations);
-    onSavePendingChanges({ 
-      menuData: editedMenuData, 
+    setSettings(editedSettings);
+    onSavePendingChanges({
+      menuData: editedMenuData,
       priceTiers: editedPriceTiers,
-      translations: editedTranslations 
+      translations: editedTranslations,
+      settings: editedSettings
     });
     setIsEditMode(false);
     if (onShowToast) {
@@ -52,6 +58,7 @@ export default function AdminPanel({
     setEditedMenuData(null);
     setEditedPriceTiers(null);
     setEditedTranslations(null);
+    setEditedSettings(null);
     setIsEditMode(false);
   };
 
@@ -99,6 +106,8 @@ export default function AdminPanel({
                 setPriceTiers={setEditedPriceTiers}
                 translations={editedTranslations}
                 setTranslations={setEditedTranslations}
+                settings={editedSettings}
+                setSettings={setEditedSettings}
                 onFinish={handleFinishEditing}
                 onCancel={handleCancelEditing}
               />
@@ -179,9 +188,9 @@ export default function AdminPanel({
                     </div>
                   </div>
 
-                  <CodeOutput 
-                    title="Complete Menu Configuration (components/data/menu.js)" 
-                    data={{ translations, priceTiers, menuData }}
+                  <CodeOutput
+                    title="Complete Menu Configuration (components/data/menu.js)"
+                    data={{ translations, priceTiers, menuData, settings }}
                   />
                 </div>
               </div>
