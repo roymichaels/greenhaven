@@ -1,5 +1,10 @@
 
 const menuConfig = {
+  "settings": {
+    "appName": "Green Haven",
+    "primaryColor": "#16a34a",
+    "accentColor": "#f59e0b"
+  },
   "translations": {
     "he": {
       "title": "גרין הייבן",
